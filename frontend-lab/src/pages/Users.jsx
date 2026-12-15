@@ -65,7 +65,18 @@ export default function Users() {
     );
   };
 
-  if (isPending) return <p role="status">Loading users...</p>;
+  if (isPending) {
+    return (
+      <div className="space-y-4" aria-busy="true">
+        <p role="status" className="text-muted">Loading users...</p>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="h-28 animate-pulse rounded-card border border-line bg-surface" />
+          ))}
+        </div>
+      </div>
+    );
+  }
   if (isError) {
     return (
       <Card role="alert" className="space-y-3">
